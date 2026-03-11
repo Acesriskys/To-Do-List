@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+<title>Smart Productivity App</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="app"><div class="sidebar"><h2>🚀 Smart To-Do</h2><ul>
+<li onclick="showSection('tasks')">📋 Tasks</li>
+<li onclick="showSection('analytics')">📊 Analytics</li>
+<li onclick="showSection('kanban')">🗂 Kanban</li>
+<li onclick="showSection('gamification')">🔥 Gamification</li>
+</ul></div><div class="main"><h1>Dashboard</h1><div class="controls"><input id="taskInput" placeholder="Task"><select id="category">
+<option>General</option>
+<option>School</option>
+<option>Work</option>
+<option>Personal</option>
+</select><select id="priority">
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select><input type="date" id="dueDate"><button onclick="addTask()">Add</button>
+
+</div><div id="tasksSection"><input id="search" placeholder="Search tasks..." oninput="render()"><ul id="taskList"></ul></div><div id="analyticsSection"><div class="analytics"><div>Total Tasks: <span id="totalTasks">0</span></div>
+<div>Completed: <span id="completedTasks">0</span></div>
+<div>Pending: <span id="pendingTasks">0</span></div></div><canvas id="productivityChart"></canvas>
+
+</div><div id="kanbanSection"><div class="kanban-board"><div class="column" data-status="todo">
+<h4>To Do</h4>
+<div class="task-column" id="todoColumn"></div>
+</div><div class="column" data-status="progress">
+<h4>In Progress</h4>
+<div class="task-column" id="progressColumn"></div>
+</div><div class="column" data-status="done">
+<h4>Done</h4>
+<div class="task-column" id="doneColumn"></div>
+</div></div></div><div id="gamificationSection"><h3>🔥 Productivity Streak</h3>
+<div id="streak">0 days</div><h3>🏆 Level</h3>
+<div>Level: <span id="level">1</span></div>
+<div>XP: <span id="xp">0</span></div></div></div></div><script src="script.js"></script></body></html>
